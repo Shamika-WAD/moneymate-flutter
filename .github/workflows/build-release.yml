@@ -79,7 +79,7 @@ jobs:
   release:
     name: Publish release
     needs: [android, windows]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: ${{ !cancelled() && needs.android.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
