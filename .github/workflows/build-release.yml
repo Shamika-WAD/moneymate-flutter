@@ -21,13 +21,12 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.5'
           channel: stable
           cache: true
       - run: flutter pub get
       - run: flutter analyze lib
       - run: flutter build apk --release --split-per-abi
-      - name: Collect
+      - name: Collect APKs
         run: |
           mkdir -p dist
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk   dist/moneymate-arm64-v8a.apk
@@ -39,34 +38,43 @@ jobs:
           path: dist/*.apk
 
   windows:
-    name: Windows (experimental)
+    name: Windows exe (experimental)
     runs-on: windows-latest
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.5'
           channel: stable
           cache: true
-      - name: Firebase C++ SDK
+      - name: Cache Firebase C++ SDK
+        uses: actions/cache@v4
+        with:
+          path: C:\firebase_cpp_sdk
+          key: firebase-cpp-sdk-14.2.0
+      - name: Fetch Firebase C++ SDK
         shell: pwsh
         run: |
-          $v = "12.3.0"
-          Invoke-WebRequest "https://dl.google.com/firebase/sdk/cpp/firebase_cpp_sdk_windows_$v.zip" -OutFile sdk.zip
-          Expand-Archive sdk.zip -DestinationPath C:\
-          "FIREBASE_CPP_SDK_DIR=C:\firebase_cpp_sdk" | Out-File -FilePath $env:GITHUB_ENV -Append
+          if (-not (Test-Path C:\firebase_cpp_sdk)) {
+            Invoke-WebRequest "https://dl.google.com/firebase/sdk/cpp/firebase_cpp_sdk_windows_14.2.0.zip" -OutFile sdk.zip
+            Expand-Archive sdk.zip -DestinationPath C:\sdk_tmp -Force
+            $found = Get-ChildItem C:\sdk_tmp -Recurse -Directory -Filter firebase_cpp_sdk | Select-Object -First 1
+            if ($found) { Move-Item $found.FullName C:\firebase_cpp_sdk } else { Move-Item C:\sdk_tmp C:\firebase_cpp_sdk }
+          }
+      - name: Point Firebase at the SDK
+        shell: pwsh
+        run: '"FIREBASE_CPP_SDK_DIR=C:\firebase_cpp_sdk" | Out-File -FilePath $env:GITHUB_ENV -Append'
       - run: flutter pub get
       - run: flutter build windows --release
-      - name: Zip
+      - name: Zip the exe
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath dist\moneymate-windows.zip
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath dist\moneymate-windows-experimental.zip
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: dist/moneymate-windows.zip
+          path: dist/moneymate-windows-experimental.zip
 
   release:
     name: Publish release
