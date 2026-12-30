@@ -56,3 +56,5 @@ updates/
 # local Firebase config - each user runs 'flutterfire configure'
 lib/firebase_options.dart
 *.bak
+lib/firebase_options.dart
+*.bak
