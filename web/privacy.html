@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — MoneyMate</title>
+<style>
+  :root { --teal:#0F766E; --ink:#0F172A; --muted:#5B6B78; --line:#E2E8EE; --bg:#F6F8F9; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  header { background:var(--teal); color:#fff; padding:34px 20px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  header h1 { margin:0 0 6px; font-size:26px; letter-spacing:-.4px; }
+  header p { margin:0; opacity:.85; font-size:14px; }
+  main { background:#fff; padding:30px 24px 40px; border:1px solid var(--line);
+         border-radius:16px; margin:-18px auto 40px; box-shadow:0 10px 30px rgba(15,23,42,.06); }
+  h2 { font-size:18px; margin:28px 0 8px; }
+  h2:first-child { margin-top:0; }
+  p, li { color:#1F2937; }
+  ul { padding-left:20px; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:14px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--bg); font-size:12.5px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); }
+  code { background:var(--bg); padding:1px 5px; border-radius:5px; font-size:13.5px; }
+  .note { background:#ECFDF5; border:1px solid #A7F3D0; padding:12px 14px; border-radius:10px; font-size:14.5px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding-bottom:30px; }
+  a { color:var(--teal); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Privacy Policy — MoneyMate</h1>
+  <p>Last updated: 28 December 2026</p>
+</div></header>
+<div class="wrap">
+<main>
+  <p class="note"><strong>Short version:</strong> MoneyMate keeps your data on your device, and — when you
+  are signed in — backs it up to <em>your own</em> account in Google Firebase so you can see it on another
+  phone. It is never sold, shared, or used for advertising. No analytics, no trackers, no ad SDKs.</p>
+
+  <h2>Your account</h2>
+  <p>You sign in with <strong>Google</strong> or an <strong>email address and password</strong>.</p>
+  <ul>
+    <li>We store your email address and an anonymous Firebase user ID.</li>
+    <li>Passwords are handled entirely by Firebase Authentication. We never see, hash or store your password.</li>
+    <li>The Google sign-in flow shares only your name, email and profile picture — nothing else.</li>
+  </ul>
+
+  <h2>What the app stores, and where</h2>
+  <table>
+    <tr><th>Data</th><th>Where it lives</th></tr>
+    <tr><td>Transactions (amount, category, note, date, payment method)</td><td>On your device, and in your own Firestore document</td></tr>
+    <tr><td>Budget, custom categories, currency, theme</td><td>Same as above</td></tr>
+    <tr><td>Your name and email</td><td>Same as above</td></tr>
+    <tr><td>PIN lock</td><td>On the device only</td></tr>
+  </table>
+  <p>The cloud copy lives at <code>users/{your-user-id}/state/app</code>. Security rules mean
+  <strong>only your account can read or write it</strong> — not other users, not the public.</p>
+  <ul>
+    <li><strong>Signing out</strong> removes the data from that device (the cloud copy stays for your account).</li>
+    <li><strong>Settings → Backup &amp; Restore → Delete all my data</strong> clears the device and overwrites
+        the cloud copy with an empty dataset. Immediate and permanent.</li>
+    <li><strong>Settings → Cloud sync → off</strong> keeps everything on the device only.</li>
+    <li>You can export a JSON backup at any time and keep it wherever you like.</li>
+    <li>Deleting the app removes the on-device copy.</li>
+  </ul>
+
+  <h2>What the app does NOT do</h2>
+  <ul>
+    <li>No analytics, telemetry or crash-reporting SDKs</li>
+    <li>No advertising, no ad identifiers</li>
+    <li>No location, contacts, camera, microphone or photo access</li>
+    <li>No third-party trackers</li>
+    <li>No selling or sharing of personal data with anyone</li>
+  </ul>
+
+  <h2>Data transport and retention</h2>
+  <p>All traffic to Firebase uses HTTPS/TLS. Data is kept for as long as your account exists, or until you
+  use <em>Delete all my data</em>. To delete an entire account, email the address below and it is removed
+  within 30 days.</p>
+
+  <h2>Permissions</h2>
+  <p>The app requests <strong>no runtime permissions</strong> on Android or iOS. It uses the internet to sign
+  in and sync.</p>
+
+  <h2>Children</h2>
+  <p>MoneyMate is not directed at children under 13 and does not knowingly collect data from them.</p>
+
+  <h2>Changes</h2>
+  <p>If a future version changes what is collected, this policy will be updated before that version is
+  published, and the change will be described in the release notes.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or deletion requests: <strong>support@moneymate.lk</strong></p>
+</main>
+<footer>MoneyMate · an expense tracker for Sri Lanka</footer>
+</div>
+</body>
+</html>
