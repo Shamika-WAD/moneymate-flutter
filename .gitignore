@@ -53,3 +53,6 @@ desktop.ini
 
 # ---- repo housekeeping ----
 updates/
+# local Firebase config - each user runs 'flutterfire configure'
+lib/firebase_options.dart
+*.bak
